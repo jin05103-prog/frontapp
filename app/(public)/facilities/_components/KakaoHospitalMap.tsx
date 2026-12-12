@@ -61,6 +61,7 @@ export default function KakaoHospitalMap({
     let instance: KakaoMap | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
+    // 실제 지도 범위를 목록 조회에 전달합니다. 초기 중심 좌표는 지도 생성에만 사용합니다.
     const publishBounds = () => {
       if (!instance || !active) return;
       const bounds = instance.getBounds();

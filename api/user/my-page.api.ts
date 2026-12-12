@@ -63,6 +63,7 @@ export class MyPageRequestError extends Error {
     readonly fieldErrors: Record<string, string>;
 }
 
+// JSON 요청과 멀티파트 요청을 같은 세션으로 보냅니다. 본문 형식은 호출자가 정합니다.
 export async function myPageRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
     const base = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/$/, "");
     if (!base) throw new Error("백엔드 연결 주소를 확인해 주세요.");
