@@ -60,6 +60,7 @@ export const getEarliestLmpDate = (): Date => {
 
 export const getLmpWeeks = (lmp: Date): number => getLmpGestation(lmp).weeks;
 
+// 입력으로 받는 산과력 항목의 순서와 안내 문구를 등록 화면의 공통 정의로 유지합니다.
 const HISTORY_META = [
     { label: "유산 경험 횟수", sub: "자연·인공 유산 포함" },
     { label: "이전 출산 횟수", sub: "출산 경험 횟수" },

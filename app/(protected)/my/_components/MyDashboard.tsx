@@ -205,6 +205,7 @@ function DashboardContent({ data }: { data: MyDashboardData }) {
     const pastIndex = Math.min(history, Math.max(0, past.length - 1));
     const reload = () =>
         client.invalidateQueries({ queryKey: ["my-dashboard"] });
+    // 대시보드와 공용 헤더가 서로 다른 상태를 쓰므로 저장 후 두 곳에 최신 프로필을 반영합니다.
     const profileEdit = useMutation({
         mutationFn: (values: ProfileEditValues) =>
             myPageRequest("/users/me/dashboard/profile", {

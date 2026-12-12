@@ -102,6 +102,7 @@ function CalendarContent({ pregnancyId, requestedDay }: { pregnancyId: string; r
     const [filter, setFilter] = useState<CalenderFilter>("all");
     const [modal, setModal] = useState<ModalState>({ type: "none" });
 
+    // 계정이나 로그인 세션이 바뀐 경우 이전 산모의 일정 캐시를 재사용하지 않습니다.
     const monthQuery = useQuery({
         queryKey: ["calender", "month", sessionVersion, userId, pregnancyId, view.year, view.month],
         queryFn: ({ signal }) => getCalenderMonthApi(pregnancyId, view.year, view.month, signal),

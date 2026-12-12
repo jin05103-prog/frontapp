@@ -55,6 +55,7 @@ interface VideoItem {
 }
 
 // 동영상 길이(초)를 메타데이터로 읽습니다.
+// 업로드 전에 브라우저가 읽은 영상 길이를 확인합니다. 영상 파일 전체를 디코딩할 필요는 없습니다.
 const readVideoDuration = (url: string): Promise<number> =>
     new Promise((resolve, reject) => {
         const video = document.createElement("video");
